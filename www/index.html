@@ -32,27 +32,62 @@
   </div>
 </div>
 
-<header class="bg-white border-b border-gray-100 sticky top-0 z-50">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-    
-    <!-- Logo -->
-    <a href="index.html" class="text-2xl font-black text-amber-500 tracking-wider">
-      MATCHPOINT
-    </a>
+<!-- Navigation Header with Glassmorphism -->
+<header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="MatchPoint Home">
+  <img
+    src="IMG_2872.JPG"
+    alt="MatchPoint"
+    class="h-8 sm:h-9 w-auto object-contain"
+  />
+</a>
 
-    <!-- Action Buttons & Navigation Links -->
-    <div class="flex items-center gap-2 sm:gap-4">
-      <a href="browse.html" class="text-xs sm:text-sm font-semibold text-gray-700 hover:text-indigo-600 px-2 py-1.5 transition">
-        Browse
-      </a>
-      <a href="register.html" class="text-xs sm:text-sm font-semibold text-gray-700 hover:text-indigo-600 px-2 py-1.5 transition">
-        Register
-      </a>
-      <a href="promote.html" class="text-xs sm:text-sm font-semibold text-gray-700 hover:text-indigo-600 px-2 py-1.5 transition">
-        Promote
-      </a>
     </div>
 
+    <!-- Desktop Navigation Links & Action Buttons -->
+    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-gray-600 hover:text-amber-500 transition">Home</a>
+      <a href="browse.html" class="text-gray-600 hover:text-amber-500 transition">Browse</a>
+      <a href="promote.html" class="text-gray-600 hover:text-amber-500 transition">Promote</a>
+      <a href="share.html" class="text-gray-600 hover:text-amber-500 transition">Share</a>
+      <a href="register.html" class="text-gray-600 hover:text-amber-500 transition">Register</a>
+      <button
+        id="passkeyBtnDesktop"
+        onclick="openPassKeyModal()"
+        class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-3.5 py-1.5 rounded-full transition"
+      >
+        Pass Key
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobileNavToggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobileNavMenu"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+    >
+      ☰
+    </button>
+  </div>
+
+  <!-- Collapsible Mobile Menu -->
+  <div id="mobileNavMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 shadow-lg">
+    <a href="browse.html" class="block py-2 text-indigo-600 font-semibold">Browse</a>
+    <a href="promote.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Promote</a>
+    <a href="share.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Share</a>
+    <a href="register.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Register</a>
+    <a href="profile.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Profile</a>
+    <button
+      id="passkeyBtnMobile"
+      onclick="openPassKeyModal()"
+      class="w-full mt-1 bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold py-2.5 rounded-full transition"
+    >
+      Pass Key
+    </button>
   </div>
 </header>
 
@@ -161,6 +196,21 @@
             <p>&copy; 2026 MatchPoint. All rights reserved. Built for seamless connection.</p>
         </div>
     </footer>
+
+    <script src="js/api.js"></script>
+<script>
+  async function loadBusinesses() {
+    try {
+      const businesses = await window.apiFetch('/businesses');
+      console.log('Businesses:', businesses);
+    } catch (err) {
+      console.error('Failed to load verified vendors:', err.message);
+    }
+  }
+
+  loadBusinesses();
+</script>
+
   <script>
   // Function to smoothly hide preloader
   function hidePreloader() {
@@ -175,6 +225,48 @@
 
   // Hold the preloader for 5 seconds (5000ms) before fading out
   setTimeout(hidePreloader, 5000);
+
+
+  (() => {
+    const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+    const activeClasses = ['text-amber-500', 'font-semibold', 'underline', 'underline-offset-8', 'decoration-amber-400'];
+    const inactiveClasses = ['text-gray-600', 'hover:text-amber-500'];
+
+    document.querySelectorAll('header nav a[href], #mobileNavMenu a[href]').forEach((link) => {
+      const hrefPage = (link.getAttribute('href') || '').split('/').pop().toLowerCase();
+      const isActive = hrefPage === currentPage;
+
+      link.classList.remove(
+        'text-indigo-600', 'font-semibold', 'text-amber-500',
+        'text-gray-600', 'text-gray-700', 'underline', 'underline-offset-8', 'decoration-amber-400'
+      );
+
+      if (isActive) {
+        link.classList.add(...activeClasses);
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.add(...inactiveClasses);
+        link.removeAttribute('aria-current');
+      }
+    });
+  })();
+
+</script>
+
+<script>
+  (() => {
+    const toggle = document.getElementById('mobileNavToggle');
+    const menu = document.getElementById('mobileNavMenu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      const expanded = !isHidden;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '✕' : '☰';
+    });
+  })();
 </script>
 </body>
 </html>

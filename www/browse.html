@@ -12,33 +12,63 @@
 <body class="bg-gray-50/50 text-gray-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
    <!-- Navigation Header with Glassmorphism -->
-<header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition-all">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
-    
-    <!-- Logo -->
-    <div class="flex items-center shrink-0">
-      <a href="index.html" class="text-lg sm:text-2xl font-black text-amber-500 tracking-wider">
-        MATCHPOINT
-      </a>
+<header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="MatchPoint Home">
+  <img
+    src="IMG_2872.JPG"
+    alt="MatchPoint"
+    class="h-8 sm:h-9 w-auto object-contain"
+  />
+</a>
     </div>
 
-    <!-- Navigation Links & Action Buttons -->
-    <div class="flex items-center space-x-1.5 sm:space-x-6 text-[11px] xs:text-xs sm:text-sm font-medium">
-      <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition">Home</a>
-      <a href="browse.html" class="text-indigo-600 font-semibold transition">Browse</a>
-      <a href="promote.html" class="text-gray-600 hover:text-indigo-600 transition">Promote</a>
-      <a href="share.html" class="text-gray-600 hover:text-indigo-600 transition">Share</a>
-      <a href="register.html" class="text-gray-600 hover:text-indigo-600 transition">Register</a>
-
-      <!-- Enter Pass Key Button -->
-      <button id="passkeyBtn" onclick="openPassKeyModal()" class="bg-amber-400 hover:bg-amber-500 text-gray-900 text-[11px] sm:text-sm font-bold px-2 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-sm transition flex items-center gap-1 cursor-pointer shrink-0">
-        🔑 Pass Key
+    <!-- Desktop Navigation Links & Action Buttons -->
+    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-gray-600 hover:text-amber-500 transition">Home</a>
+      <a href="browse.html" class="text-gray-600 hover:text-amber-500 transition">Browse</a>
+      <a href="promote.html" class="text-gray-600 hover:text-amber-500 transition">Promote</a>
+      <a href="share.html" class="text-gray-600 hover:text-amber-500 transition">Share</a>
+      <a href="register.html" class="text-gray-600 hover:text-amber-500 transition">Register</a>
+      <button
+        id="passkeyBtnDesktop"
+        onclick="openPassKeyModal()"
+        class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-3.5 py-1.5 rounded-full transition"
+      >
+        Pass Key
       </button>
-    </div>
+    </nav>
 
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobileNavToggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobileNavMenu"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+    >
+      ☰
+    </button>
+  </div>
+
+  <!-- Collapsible Mobile Menu -->
+  <div id="mobileNavMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 shadow-lg">
+    <a href="index.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+    <a href="browse.html" class="block py-2 text-indigo-600 font-semibold">Browse</a>
+    <a href="promote.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Promote</a>
+    <a href="share.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Share</a>
+    <a href="register.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Register</a>
+    <a href="profile.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Profile</a>
+    <button
+      id="passkeyBtnMobile"
+      onclick="openPassKeyModal()"
+      class="w-full mt-1 bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold py-2.5 rounded-full transition"
+    >
+      Pass Key
+    </button>
   </div>
 </header>
-
     <!-- Main Content Area -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         
@@ -124,7 +154,7 @@
                     <p class="text-indigo-200/90 text-sm mt-1 max-w-xl">Explore our fully verified ₦3,000 tier vendors equipped with full profiles and direct booking.</p>
                 </div>
                 <a href="register.html" class="bg-white text-indigo-900 font-bold px-6 py-3 rounded-xl shadow-md hover:bg-indigo-50 transition text-sm flex-shrink-0 relative z-10">
-                    List Your Business (₦3k)
+                    List Your Business (₦5k)
                 </a>
             </div>
             
@@ -385,8 +415,20 @@
         </div>
     </footer>
 
-    <!-- Supabase JS Client CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/api.js"></script>
+<script>
+  async function loadBusinesses() {
+    try {
+      const businesses = await window.apiFetch('/businesses');
+      console.log('Businesses:', businesses);
+    } catch (err) {
+      console.error('Failed to load verified vendors:', err.message);
+    }
+  }
+
+  loadBusinesses();
+</script>
+
 
     <!-- App Scripts -->
     <script>
@@ -433,470 +475,463 @@
         }
         function closeReviewModal() { document.getElementById('reviewModal').classList.add('hidden'); }
 
-        // Initialize Supabase Client
-        const SUPABASE_URL = 'https://hctekjktdgavgaowzcml.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjdGVramt0ZGdhdmdhb3d6Y21sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1Nzc0OTIsImV4cCI6MjEwNzE1MzQ5Mn0.tZhRdpTnqNwYO9lQPds3JipgRdjRJssdsyHrzcYQJMI';
-        
-        let db = null;
-        try {
-            db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch(e) {
-            console.error('Supabase init error:', e);
-        }
-
         // Fetch and Display Verified Vendors with Ratings
-        async function loadVerifiedVendors() {
-            const grid = document.getElementById('verifiedVendorsGrid');
-            if (!grid || !db) return;
+async function loadVerifiedVendors() {
+  const grid = document.getElementById('verifiedVendorsGrid');
+  if (!grid) return;
 
-            const { data: vendors, error } = await db
-                .from('verified_vendors')
-                .select(`
-                    *,
-                    vendor_reviews ( rating )
-                `)
-                .eq('status', 'verified')
-                .order('created_at', { ascending: false });
+  try {
+    const response = await window.apiFetch('/businesses');
+    const vendors = Array.isArray(response)
+      ? response
+      : response.businesses || response.data || [];
 
-            if (error) {
-                console.error('Error fetching vendors:', error);
-                grid.innerHTML = '<p class="text-red-500 text-sm col-span-full text-center py-8">Failed to load verified vendors from database.</p>';
-                return;
-            }
+    // Match the previous filter if your API returns mixed statuses
+    const verified = vendors.filter(
+      (v) => !v.status || v.status === 'verified'
+    );
 
-            if (vendors && vendors.length > 0) {
-                grid.innerHTML = '';
-                vendors.forEach(vendor => {
-                    const imageUrl = vendor.image_url || 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=600';
-                    
-                    // Calculate Rating Statistics
-                    const reviews = vendor.vendor_reviews || [];
-                    const reviewCount = reviews.length;
-                    let avgRating = "5.0";
-                    if (reviewCount > 0) {
-                        const total = reviews.reduce((acc, curr) => acc + curr.rating, 0);
-                        avgRating = (total / reviewCount).toFixed(1);
-                    }
+    if (verified.length > 0) {
+      grid.innerHTML = '';
 
-                    const cardHTML = `
-                        <div class="group bg-white rounded-3xl shadow-xs border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div class="h-48 w-full overflow-hidden bg-gray-100 relative">
-                                    <img src="${imageUrl}" alt="${vendor.business_name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                    <span class="absolute top-3 right-3 bg-indigo-600/95 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
-                                        ✓ Verified Vendor
-                                    </span>
-                                    <span class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
-                                        ⭐ ${avgRating} <span class="text-white/70 font-normal">(${reviewCount})</span>
-                                    </span>
-                                </div>
-                                <div class="p-6">
-                                    <div class="flex justify-between items-start mb-2">
-                                        <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${vendor.category || 'Vendor'}</span>
-                                        <span class="text-xs text-gray-400 font-medium">📍 ${vendor.location || 'N/A'}</span>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-1 tracking-tight">${vendor.business_name}</h3>
-                                    <p class="text-gray-600 text-sm line-clamp-3 mb-4 leading-relaxed">${vendor.description || 'Verified business offering top quality services.'}</p>
-                                    
-                                    <div class="flex flex-wrap gap-3 text-xs text-gray-500 mb-2">
-                                        ${vendor.instagram_handle ? `<span>IG: <b class="text-gray-700">${vendor.instagram_handle}</b></span>` : ''}
-                                        ${vendor.tiktok_handle ? `<span>TikTok: <b class="text-gray-700">${vendor.tiktok_handle}</b></span>` : ''}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-6 pt-0 space-y-2">
-                                <a href="https://wa.me/${(vendor.whatsapp_number || '').replace(/\D/g, '')}" target="_blank" class="w-full block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition-all shadow-sm text-sm cursor-pointer">
-                                    Chat on WhatsApp
-                                </a>
-                                <button onclick="openReviewModal('${vendor.id}', '${vendor.business_name.replace(/'/g, "\\'")}')" class="w-full text-center bg-gray-50 hover:bg-gray-100 text-gray-600 font-semibold py-2 rounded-xl transition text-xs border border-gray-200 cursor-pointer">
-                                    ⭐ Write Review
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    grid.innerHTML += cardHTML;
-                });
-            } else {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-xs">
-                        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-lg font-bold">🌟</div>
-                        <p class="text-gray-800 font-bold text-base">No verified vendors available right now.</p>
-                        <p class="text-xs text-gray-400 mt-1">Approved businesses will appear here automatically!</p>
-                    </div>
-                `;
-            }
+      verified.forEach((vendor) => {
+        const imageUrl =
+          vendor.image_url ||
+          'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=600';
+
+        // Calculate Rating Statistics (supports either vendor_reviews or reviews)
+        const reviews = vendor.vendor_reviews || vendor.reviews || [];
+        const reviewCount = reviews.length;
+        let avgRating = '5.0';
+        if (reviewCount > 0) {
+          const total = reviews.reduce(
+            (acc, curr) => acc + Number(curr.rating || 0),
+            0
+          );
+          avgRating = (total / reviewCount).toFixed(1);
         }
 
-       // Fetch and Display Community Contacts
-async function loadCommunityContacts() {
-    const gridContainer = document.getElementById('community-contacts-grid');
-    if (!gridContainer || !db) return;
-
-    const { data, error } = await db
-        .from('community_contacts')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-    if (error) {
-        console.error('Error fetching contacts:', error);
-        gridContainer.innerHTML = '<p class="text-red-500 text-sm col-span-full text-center">Failed to load contacts from database.</p>';
-        return;
-    }
-
-    if (data && data.length > 0) {
-        gridContainer.innerHTML = '';
-        data.forEach(contact => {
-            const contactName = contact.Name || contact.name || 'Anonymous';
-            const contactPhone = contact['WhatsApp Number'] || contact.WhatsAppNumber || contact.whatsapp || '';
-
-            const nameParts = contactName.trim().split(' ');
-            const initials = (nameParts[0][0] + (nameParts[1] ? nameParts[1][0] : '')).toUpperCase();
-
-            const cardHTML = `
-                <div class="bg-white p-5 rounded-2xl shadow-xs border border-gray-100 flex items-center justify-between hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 font-bold rounded-xl flex items-center justify-center text-lg">
-                            ${initials}
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 text-sm">${contactName}</h4>
-                            <span class="text-xs text-emerald-600 font-medium">Active Member</span>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/${contactPhone.replace(/\D/g, '')}" target="_blank" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 p-3 rounded-xl transition cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </a>
+        const cardHTML = `
+          <div class="group bg-white rounded-3xl shadow-xs border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="h-48 w-full overflow-hidden bg-gray-100 relative">
+                <img src="${imageUrl}" alt="${vendor.business_name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 right-3 bg-indigo-600/95 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
+                  ✓ Verified Vendor
+                </span>
+                <span class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                  ⭐ ${avgRating} <span class="text-white/70 font-normal">(${reviewCount})</span>
+                </span>
+              </div>
+              <div class="p-6">
+                <div class="flex justify-between items-start mb-2">
+                  <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${vendor.category || 'Vendor'}</span>
+                  <span class="text-xs text-gray-400 font-medium">📍 ${vendor.location || 'N/A'}</span>
                 </div>
-            `;
-            gridContainer.innerHTML += cardHTML;
-        });
+                <h3 class="text-xl font-bold text-gray-900 mb-1 tracking-tight">${vendor.business_name}</h3>
+                <p class="text-gray-600 text-sm line-clamp-3 mb-4 leading-relaxed">${vendor.description || 'Verified business offering top quality services.'}</p>
+                
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500 mb-2">
+                  ${vendor.instagram_handle ? `<span>IG: <b class="text-gray-700">${vendor.instagram_handle}</b></span>` : ''}
+                  ${vendor.tiktok_handle ? `<span>TikTok: <b class="text-gray-700">${vendor.tiktok_handle}</b></span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="p-6 pt-0 space-y-2">
+              <a href="https://wa.me/${(vendor.whatsapp_number || '').replace(/\D/g, '')}" target="_blank" class="w-full block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition-all shadow-sm text-sm cursor-pointer">
+                Chat on WhatsApp
+              </a>
+              <button onclick="openReviewModal('${vendor.id}', '${vendor.business_name.replace(/'/g, "\\'")}')" class="w-full text-center bg-gray-50 hover:bg-gray-100 text-gray-600 font-semibold py-2 rounded-xl transition text-xs border border-gray-200 cursor-pointer">
+                ⭐ Write Review
+              </button>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += cardHTML;
+      });
     } else {
-        gridContainer.innerHTML = '<p class="text-gray-400 text-sm col-span-full text-center py-8">No community contacts yet. Be the first to join!</p>';
+      grid.innerHTML = `
+        <div class="col-span-full text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-xs">
+          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-lg font-bold">🌟</div>
+          <p class="text-gray-800 font-bold text-base">No verified vendors available right now.</p>
+          <p class="text-xs text-gray-400 mt-1">Approved businesses will appear here automatically!</p>
+        </div>
+      `;
     }
+  } catch (err) {
+    console.error('Error fetching vendors:', err);
+    grid.innerHTML = '<p class="text-red-500 text-sm col-span-full text-center py-8">Failed to load verified vendors from database.</p>';
+  }
 }
 
 
-        // Fetch and Render Requests
-        async function loadRequests() {
-            const requestsGrid = document.getElementById('requestsGrid');
-            const countSpan = document.getElementById('requestCount');
-            if (!requestsGrid || !db) return;
+                    // Fetch and Display Community Contacts
+async function loadCommunityContacts() {
+  const gridContainer = document.getElementById('community-contacts-grid');
+  if (!gridContainer) return;
 
-            const { data: requests, error } = await db
-                .from('service_requests')
-                .select('*')
-                .eq('status', 'open')
-                .order('created_at', { ascending: false });
+  try {
+    const response = await window.apiFetch('/contacts');
+    const contacts = Array.isArray(response)
+      ? response
+      : response.contacts || response.data || [];
 
-            if (error) {
-                console.error('Fetch requests error:', error);
-                requestsGrid.innerHTML = '<p class="text-indigo-200/60 text-xs col-span-full">Unable to load active requests.</p>';
-                if (countSpan) countSpan.innerText = '0';
-                return;
-            }
+    if (contacts.length > 0) {
+      gridContainer.innerHTML = '';
+      contacts.forEach((contact) => {
+        const contactName = contact.Name || contact.name || 'Anonymous';
+        const contactPhone =
+          contact['WhatsApp Number'] ||
+          contact.WhatsAppNumber ||
+          contact.whatsappNumber ||
+          contact.whatsapp ||
+          '';
 
-            if (countSpan) {
-                countSpan.innerText = requests ? requests.length : 0;
-            }
+        const nameParts = contactName.trim().split(' ');
+        const initials = (
+          nameParts[0][0] + (nameParts[1] ? nameParts[1][0] : '')
+        ).toUpperCase();
 
-            const isVerifiedVendor = localStorage.getItem('matchpoint_vendor_verified') === 'true';
+        const cardHTML = `
+          <div class="bg-white p-5 rounded-2xl shadow-xs border border-gray-100 flex items-center justify-between hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-emerald-100 text-emerald-700 font-bold rounded-xl flex items-center justify-center text-lg">
+                ${initials}
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900 text-sm">${contactName}</h4>
+                <span class="text-xs text-emerald-600 font-medium">Active Member</span>
+              </div>
+            </div>
+            <a href="https://wa.me/${contactPhone.replace(/\D/g, '')}" target="_blank" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-600 p-3 rounded-xl transition cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </a>
+          </div>
+        `;
+        gridContainer.innerHTML += cardHTML;
+      });
+    } else {
+      gridContainer.innerHTML =
+        '<p class="text-gray-400 text-sm col-span-full text-center py-8">No community contacts yet. Be the first to join!</p>';
+    }
+  } catch (err) {
+    console.error('Error fetching contacts:', err);
+    gridContainer.innerHTML =
+      '<p class="text-red-500 text-sm col-span-full text-center">Failed to load contacts from database.</p>';
+  }
+}
 
-            if (requests && requests.length > 0) {
-                requestsGrid.innerHTML = '';
-                requests.forEach(req => {
-                    const cleanPhone = (req.whatsapp_number || '').replace(/\D/g, '');
-                    const message = encodeURIComponent(`Hi ${req.requester_name}, I saw your MatchPoint request: "${req.title}". I am an Official Verified MatchPoint Vendor and I can help you with this!`);
-                    
-                    const actionButtonHTML = isVerifiedVendor ? `
-                        <a href="https://wa.me/${cleanPhone}?text=${message}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm">
-                            <i class="fa-brands fa-whatsapp"></i> Offer Help
-                        </a>
-                    ` : `
-                        <button onclick="openVendorOnlyModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-lock text-[10px]"></i> Offer Help
-                        </button>
-                    `;
+// Fetch and Render Requests
+async function loadRequests() {
+  const requestsGrid = document.getElementById('requestsGrid');
+  const countSpan = document.getElementById('requestCount');
+  if (!requestsGrid) return;
 
-                    const cardHTML = `
-                        <div class="bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex flex-col justify-between hover:bg-white/15 transition">
-                            <div>
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
-                                        ${req.category}
-                                    </span>
-                                    <span class="text-[10px] text-indigo-200/70">📍 ${req.location}</span>
-                                </div>
-                                <h4 class="font-bold text-white text-sm line-clamp-1">${req.title}</h4>
-                                <p class="text-indigo-100/70 text-xs line-clamp-2 mt-1">${req.description}</p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                                <span class="text-[11px] text-indigo-200 font-medium">By: ${req.requester_name}</span>
-                                ${actionButtonHTML}
-                            </div>
-                        </div>
-                    `;
-                    requestsGrid.innerHTML += cardHTML;
-                });
-            } else {
-                requestsGrid.innerHTML = `
-                    <div class="col-span-full py-6 text-center bg-white/5 rounded-2xl border border-white/10">
-                        <p class="text-indigo-200/70 text-xs font-medium">No open requests right now. Be the first to post!</p>
-                    </div>
-                `;
-            }
-        }
+  try {
+    const response = await window.apiFetch('/requests');
+    const allRequests = Array.isArray(response)
+      ? response
+      : response.requests || response.data || [];
+    const requests = allRequests.filter((r) => !r.status || r.status === 'open');
 
-        // Fetch and Render Deals
-        async function loadDeals() {
-            const dealsGrid = document.getElementById('dealsGrid');
-            if (!dealsGrid || !db) return;
+    if (countSpan) {
+      countSpan.innerText = requests.length;
+    }
 
-            const { data: deals, error } = await db
-                .from('vendor_deals')
-                .select('*')
-                .eq('status', 'active')
-                .order('created_at', { ascending: false });
+    const isVerifiedVendor =
+      localStorage.getItem('matchpoint_vendor_verified') === 'true';
 
-            if (error) {
-                console.error('Fetch deals error:', error);
-                dealsGrid.innerHTML = '<p class="text-red-500 text-xs col-span-full py-4 text-center">Failed to load deals.</p>';
-                return;
-            }
+    if (requests.length > 0) {
+      requestsGrid.innerHTML = '';
+      requests.forEach((req) => {
+        const cleanPhone = (req.whatsapp_number || '').replace(/\D/g, '');
+        const message = encodeURIComponent(
+          `Hi ${req.requester_name}, I saw your MatchPoint request: "${req.title}". I am an Official Verified MatchPoint Vendor and I can help you with this!`
+        );
 
-            if (deals && deals.length > 0) {
-                dealsGrid.innerHTML = '';
-                deals.forEach(deal => {
-                    const cleanPhone = (deal.whatsapp_number || '').replace(/\D/g, '');
-                    const message = encodeURIComponent(`Hi ${deal.business_name}, I saw your MatchPoint Spotlight Deal: "${deal.deal_title}". I'd like to claim this offer!`);
+        const actionButtonHTML = isVerifiedVendor
+          ? `
+            <a href="https://wa.me/${cleanPhone}?text=${message}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm">
+              <i class="fa-brands fa-whatsapp"></i> Offer Help
+            </a>
+          `
+          : `
+            <button onclick="openVendorOnlyModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-sm cursor-pointer">
+              <i class="fa-solid fa-lock text-[10px]"></i> Offer Help
+            </button>
+          `;
 
-                    const cardHTML = `
-                        <div class="bg-gradient-to-br from-red-500/5 via-white to-amber-500/5 border border-red-100 rounded-3xl p-6 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-                            <span class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                                ${deal.discount_tag || 'PROMO'}
-                            </span>
-                            <div>
-                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">📍 ${deal.location || 'Edo State'}</span>
-                                <h3 class="text-lg font-black text-gray-900 mt-1 tracking-tight">${deal.deal_title}</h3>
-                                <p class="text-xs font-bold text-red-600 mb-2">By ${deal.business_name}</p>
-                                <p class="text-gray-600 text-xs line-clamp-3 leading-relaxed mb-4">${deal.description}</p>
-                            </div>
-                            <div>
-                                <a href="https://wa.me/${cleanPhone}?text=${message}" target="_blank" class="w-full block text-center bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition text-xs shadow-sm">
-                                    Claim Deal on WhatsApp
-                                </a>
-                            </div>
-                        </div>
-                    `;
-                    dealsGrid.innerHTML += cardHTML;
-                });
-            } else {
-                dealsGrid.innerHTML = `
-                    <div class="col-span-full py-10 text-center bg-white rounded-3xl border border-gray-100 shadow-xs">
-                        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-lg font-bold">🏷️</div>
-                        <p class="text-gray-800 font-bold text-sm">No active deals posted right now.</p>
-                        <p class="text-xs text-gray-400 mt-1">Verified vendors can click "Post A Deal" to showcase limited-time offers!</p>
-                    </div>
-                `;
-            }
-        }
+        const cardHTML = `
+          <div class="bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-2xl flex flex-col justify-between hover:bg-white/15 transition">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
+                  ${req.category}
+                </span>
+                <span class="text-[10px] text-indigo-200/70">📍 ${req.location}</span>
+              </div>
+              <h4 class="font-bold text-white text-sm line-clamp-1">${req.title}</h4>
+              <p class="text-indigo-100/70 text-xs line-clamp-2 mt-1">${req.description}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-[11px] text-indigo-200 font-medium">By: ${req.requester_name}</span>
+              ${actionButtonHTML}
+            </div>
+          </div>
+        `;
+        requestsGrid.innerHTML += cardHTML;
+      });
+    } else {
+      requestsGrid.innerHTML = `
+        <div class="col-span-full py-6 text-center bg-white/5 rounded-2xl border border-white/10">
+          <p class="text-indigo-200/70 text-xs font-medium">No open requests right now. Be the first to post!</p>
+        </div>
+      `;
+    }
+  } catch (err) {
+    console.error('Fetch requests error:', err);
+    requestsGrid.innerHTML =
+      '<p class="text-indigo-200/60 text-xs col-span-full">Unable to load active requests.</p>';
+    if (countSpan) countSpan.innerText = '0';
+  }
+}
+// Fetch and Render Deals
+async function loadDeals() {
+  const dealsGrid = document.getElementById('dealsGrid');
+  if (!dealsGrid) return;
 
-        // Verify Pass Key Against Supabase
-        async function verifyPassKey(e) {
-            e.preventDefault();
-            const btn = document.getElementById('activateBtn');
-            const passInput = document.getElementById('passCodeInput').value.trim().toUpperCase();
+  try {
+    const response = await window.apiFetch('/deals');
+    const allDeals = Array.isArray(response)
+      ? response
+      : response.deals || response.data || [];
+    const deals = allDeals.filter((d) => !d.status || d.status === 'active');
 
-            btn.innerText = "Validating Key...";
-            btn.disabled = true;
+    if (deals.length > 0) {
+      dealsGrid.innerHTML = '';
+      deals.forEach((deal) => {
+        const cleanPhone = (deal.whatsapp_number || '').replace(/\D/g, '');
+        const message = encodeURIComponent(
+          `Hi ${deal.business_name}, I saw your MatchPoint Spotlight Deal: "${deal.deal_title}". I'd like to claim this offer!`
+        );
 
-            const { data: pass, error } = await db
-                .from('vendor_passes')
-                .select('*')
-                .eq('pass_code', passInput)
-                .single();
+        const cardHTML = `
+          <div class="bg-gradient-to-br from-red-500/5 via-white to-amber-500/5 border border-red-100 rounded-3xl p-6 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+            <span class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+              ${deal.discount_tag || 'PROMO'}
+            </span>
+            <div>
+              <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">📍 ${deal.location || 'Edo State'}</span>
+              <h3 class="text-lg font-black text-gray-900 mt-1 tracking-tight">${deal.deal_title}</h3>
+              <p class="text-xs font-bold text-red-600 mb-2">By ${deal.business_name}</p>
+              <p class="text-gray-600 text-xs line-clamp-3 leading-relaxed mb-4">${deal.description}</p>
+            </div>
+            <div>
+              <a href="https://wa.me/${cleanPhone}?text=${message}" target="_blank" class="w-full block text-center bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition text-xs shadow-sm">
+                Claim Deal on WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+        dealsGrid.innerHTML += cardHTML;
+      });
+    } else {
+      dealsGrid.innerHTML = `
+        <div class="col-span-full py-10 text-center bg-white rounded-3xl border border-gray-100 shadow-xs">
+          <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-lg font-bold">🏷️</div>
+          <p class="text-gray-800 font-bold text-sm">No active deals posted right now.</p>
+          <p class="text-xs text-gray-400 mt-1">Verified vendors can click "Post A Deal" to showcase limited-time offers!</p>
+        </div>
+      `;
+    }
+  } catch (err) {
+    console.error('Fetch deals error:', err);
+    dealsGrid.innerHTML =
+      '<p class="text-red-500 text-xs col-span-full py-4 text-center">Failed to load deals.</p>';
+  }
+}
 
-            if (error || !pass) {
-                alert("❌ Invalid Pass Key! Please check your code or contact support.");
-                btn.innerText = "Verify & Unlock Pitching";
-                btn.disabled = false;
-                return;
-            }
+// Verify Pass Key Against Backend API
+async function verifyPassKey(e) {
+  e.preventDefault();
+  const btn = document.getElementById('activateBtn');
+  const passInput = document.getElementById('passCodeInput').value.trim().toUpperCase();
 
-            if (pass.is_redeemed) {
-                alert("⚠️ This Pass Key has already been used!");
-                btn.innerText = "Verify & Unlock Pitching";
-                btn.disabled = false;
-                return;
-            }
+  btn.innerText = 'Validating Key...';
+  btn.disabled = true;
 
-            await db
-                .from('vendor_passes')
-                .update({ is_redeemed: true, redeemed_at: new Date().toISOString() })
-                .eq('id', pass.id);
+  try {
+    await window.apiFetch('/passes/verify', {
+      method: 'POST',
+      body: JSON.stringify({ passCode: passInput }),
+    });
 
-            localStorage.setItem('matchpoint_vendor_verified', 'true');
+    localStorage.setItem('matchpoint_vendor_verified', 'true');
+    alert('🎉 Verification Successful! You can now pitch clients on the Noticeboard.');
+    if (typeof closeActivationModal === 'function') closeActivationModal();
+    if (typeof loadRequests === 'function') loadRequests();
+  } catch (err) {
+    alert('❌ ' + (err.message || 'Invalid Pass Key! Please check your code or contact support.'));
+  } finally {
+    btn.innerText = 'Verify & Unlock Pitching';
+    btn.disabled = false;
+  }
+}
+// Submit Review to Backend API
+async function submitReview(e) {
+  e.preventDefault();
+  const btn = document.getElementById('reviewSubmitBtn');
+  btn.innerText = 'Submitting...';
+  btn.disabled = true;
 
-            alert("🎉 Verification Successful! You can now pitch clients on the Noticeboard.");
-            closeActivationModal();
-            loadRequests();
+  const vendorId = document.getElementById('reviewVendorId').value;
+  const payload = {
+    reviewer_name: document.getElementById('reviewerName').value.trim(),
+    rating: parseInt(document.getElementById('reviewerRating').value, 10),
+    comment: document.getElementById('reviewerComment').value.trim(),
+  };
 
-            btn.innerText = "Verify & Unlock Pitching";
-            btn.disabled = false;
-        }
+  try {
+    await window.apiFetch(`/businesses/${encodeURIComponent(vendorId)}/reviews`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
 
-        // Submit Review to Supabase
-        async function submitReview(e) {
-            e.preventDefault();
-            const btn = document.getElementById('reviewSubmitBtn');
-            btn.innerText = "Submitting...";
-            btn.disabled = true;
+    alert('Thank you! Your review has been submitted.');
+    if (typeof closeReviewModal === 'function') closeReviewModal();
+    document.getElementById('reviewForm')?.reset();
+    if (typeof loadVerifiedVendors === 'function') loadVerifiedVendors();
+  } catch (err) {
+    alert('Error submitting review: ' + err.message);
+  } finally {
+    btn.innerText = 'Submit Review';
+    btn.disabled = false;
+  }
+}
 
-            const payload = {
-                vendor_id: parseInt(document.getElementById('reviewVendorId').value),
-                reviewer_name: document.getElementById('reviewerName').value,
-                rating: parseInt(document.getElementById('reviewerRating').value),
-                comment: document.getElementById('reviewerComment').value
-            };
-
-            const { error } = await db.from('vendor_reviews').insert([payload]);
-
-            if (error) {
-                alert("Error submitting review: " + error.message);
-            } else {
-                alert("Thank you! Your review has been submitted.");
-                closeReviewModal();
-                document.getElementById('reviewForm').reset();
-                loadVerifiedVendors();
-            }
-            btn.innerText = "Submit Review";
-            btn.disabled = false;
-        }
-
-       // Submit Contact
+// Submit Contact
 async function submitContact(event) {
-    event.preventDefault();
-    const submitBtn = document.getElementById('submit-btn');
-    submitBtn.innerText = "Submitting...";
-    submitBtn.disabled = true;
+  event.preventDefault();
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.innerText = 'Submitting...';
+  submitBtn.disabled = true;
 
-    const name = document.getElementById('form-name').value;
-    const whatsapp = document.getElementById('form-whatsapp').value;
+  const payload = {
+    name: document.getElementById('form-name').value.trim(),
+    whatsappNumber: document.getElementById('form-whatsapp').value.trim(),
+  };
 
-    const { error } = await db
-        .from('community_contacts')
-        .insert([
-            { 
-                "Name": name, 
-                "WhatsApp Number": whatsapp 
-            }
-        ]);
+  try {
+    await window.apiFetch('/contacts', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
 
-    if (error) {
-        alert('Error submitting contact: ' + error.message);
-        submitBtn.innerText = "Add My Contact Now";
-        submitBtn.disabled = false;
-    } else {
-        closeModal();
-        document.getElementById('add-contact-form').reset();
-        submitBtn.innerText = "Add My Contact Now";
-        submitBtn.disabled = false;
-        loadCommunityContacts();
-    }
+    if (typeof closeModal === 'function') closeModal();
+    document.getElementById('add-contact-form')?.reset();
+    if (typeof loadCommunityContacts === 'function') loadCommunityContacts();
+  } catch (err) {
+    alert('Error submitting contact: ' + err.message);
+  } finally {
+    submitBtn.innerText = 'Add My Contact Now';
+    submitBtn.disabled = false;
+  }
 }
 
-        // Submit Request
-        async function submitRequest(e) {
-            e.preventDefault();
-            const btn = document.getElementById('req-submit-btn');
-            btn.innerText = "Posting...";
-            btn.disabled = true;
+// Submit Request
+async function submitRequest(e) {
+  e.preventDefault();
+  const btn = document.getElementById('req-submit-btn');
+  btn.innerText = 'Posting...';
+  btn.disabled = true;
 
-            const payload = {
-                title: document.getElementById('req-title').value,
-                category: document.getElementById('req-category').value,
-                location: document.getElementById('req-location').value,
-                description: document.getElementById('req-description').value,
-                requester_name: document.getElementById('req-name').value,
-                whatsapp_number: document.getElementById('req-whatsapp').value
-            };
+  const payload = {
+    title: document.getElementById('req-title').value.trim(),
+    category: document.getElementById('req-category').value,
+    location: document.getElementById('req-location').value.trim(),
+    description: document.getElementById('req-description').value.trim(),
+    requester_name: document.getElementById('req-name').value.trim(),
+    whatsapp_number: document.getElementById('req-whatsapp').value.trim(),
+  };
 
-            const { error } = await db.from('service_requests').insert([payload]);
+  try {
+    await window.apiFetch('/requests', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
 
-            if (error) {
-                alert("Error posting request: " + error.message);
-            } else {
-                closeRequestModal();
-                document.getElementById('requestForm').reset();
-                loadRequests();
-            }
-            btn.innerText = "Post Request Now";
-            btn.disabled = false;
-        }
+    if (typeof closeRequestModal === 'function') closeRequestModal();
+    document.getElementById('requestForm')?.reset();
+    if (typeof loadRequests === 'function') loadRequests();
+  } catch (err) {
+    alert('Error posting request: ' + err.message);
+  } finally {
+    btn.innerText = 'Post Request Now';
+    btn.disabled = false;
+  }
+}
+// Submit Deal
+async function submitDeal(e) {
+  e.preventDefault();
+  const btn = document.getElementById('deal-submit-btn');
+  btn.innerText = 'Publishing...';
+  btn.disabled = true;
 
-        // Submit Deal
-        async function submitDeal(e) {
-            e.preventDefault();
-            const btn = document.getElementById('deal-submit-btn');
-            btn.innerText = "Publishing...";
-            btn.disabled = true;
+  const payload = {
+    business_name: document.getElementById('deal-biz').value.trim(),
+    deal_title: document.getElementById('deal-title').value.trim(),
+    discount_tag: document.getElementById('deal-tag').value.trim(),
+    location: document.getElementById('deal-location').value.trim(),
+    description: document.getElementById('deal-desc').value.trim(),
+    whatsapp_number: document.getElementById('deal-whatsapp').value.trim(),
+    category: 'General',
+  };
 
-            const payload = {
-                business_name: document.getElementById('deal-biz').value,
-                deal_title: document.getElementById('deal-title').value,
-                discount_tag: document.getElementById('deal-tag').value,
-                location: document.getElementById('deal-location').value,
-                description: document.getElementById('deal-desc').value,
-                whatsapp_number: document.getElementById('deal-whatsapp').value,
-                category: 'General'
-            };
+  try {
+    await window.apiFetch('/deals', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
 
-            const { error } = await db.from('vendor_deals').insert([payload]);
+    if (typeof closeDealModal === 'function') closeDealModal();
+    document.getElementById('dealForm')?.reset();
+    if (typeof loadDeals === 'function') loadDeals();
+  } catch (err) {
+    alert('Error posting deal: ' + err.message);
+  } finally {
+    btn.innerText = 'Publish Deal Spotlight';
+    btn.disabled = false;
+  }
+}
 
-            if (error) {
-                alert("Error posting deal: " + error.message);
-            } else {
-                closeDealModal();
-                document.getElementById('dealForm').reset();
-                loadDeals();
-            }
-            btn.innerText = "Publish Deal Spotlight";
-            btn.disabled = false;
-        }
+// Pass Key Modal Helpers
+function openPassKeyModal() {
+  const modal = document.getElementById('passKeyModal');
+  if (modal) modal.classList.remove('hidden');
+}
 
-        // Page Load Listener
-        window.addEventListener('DOMContentLoaded', () => {
-            loadVerifiedVendors();
-            loadCommunityContacts();
-            loadRequests();
-            loadDeals();
-        });
+function closePassKeyModal() {
+  const modal = document.getElementById('passKeyModal');
+  if (modal) modal.classList.add('hidden');
+}
 
-        // Open Pass Key Modal
-        function openPassKeyModal() {
-            const modal = document.getElementById('passKeyModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-            }
-        }
+function handlePassKeySubmit(event) {
+  event.preventDefault();
+  const keyInput = document.getElementById('passKeyInput')?.value;
+  if (keyInput) {
+    alert('Pass Key accepted!');
+    closePassKeyModal();
+  }
+}
 
-        // Close Pass Key Modal
-        function closePassKeyModal() {
-            const modal = document.getElementById('passKeyModal');
-            if (modal) {
-                modal.classList.add('hidden');
-            }
-        }
+// Page Load Listener
+window.addEventListener('DOMContentLoaded', () => {
+  if (typeof loadVerifiedVendors === 'function') loadVerifiedVendors();
+  if (typeof loadCommunityContacts === 'function') loadCommunityContacts();
+  if (typeof loadRequests === 'function') loadRequests();
+  if (typeof loadDeals === 'function') loadDeals();
+});
 
-        // Handle Pass Key Submission
-        function handlePassKeySubmit(event) {
-            event.preventDefault();
-            const keyInput = document.getElementById('passKeyInput').value;
-            
-            if (keyInput) {
-                alert('Pass Key accepted!');
-                closePassKeyModal();
-            }
-        }
     </script>
 
     <!-- FLOATING WHATSAPP SUPPORT WIDGET -->
@@ -910,6 +945,11 @@ async function submitContact(event) {
         <a href="https://wa.me/2347085890645?text=Hi%20MatchPoint%20Admin!%20I%20have%20a%20question%20about%20vendor%20verification%20and%20pass%20keys." target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center relative cursor-pointer">
             <i class="fa-brands fa-whatsapp text-2xl"></i>
             <!-- Glowing Pulse Indicator -->
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white"></span>
+        </a>
+    </div>
+        <!-- Glowing Pulse Indicator -->
             <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white animate-ping"></span>
             <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white"></span>
         </a>
@@ -942,8 +982,7 @@ async function submitContact(event) {
               id="passKeyInput" 
               placeholder="Enter key here..." 
               required 
-              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-600 transition"
-            >
+              class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-center font-mono font-bold text-lg tracking-widest text-indigo-900 focus:outline-none focus:border-indigo-600 uppercase">
           </div>
 
           <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition shadow-md cursor-pointer text-sm">
@@ -953,5 +992,20 @@ async function submitContact(event) {
       </div>
     </div>
 <!-- test update -->
+
+<script>
+  (() => {
+    const toggle = document.getElementById('mobileNavToggle');
+    const menu = document.getElementById('mobileNavMenu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      const expanded = !isHidden;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '✕' : '☰';
+    });
+  })();
+</script>
 </body>
 </html>

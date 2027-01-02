@@ -6,37 +6,67 @@
   <title>Register as a Verified Vendor | MatchPoint</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col justify-between">
 
   <!-- Navigation Header with Glassmorphism -->
-<header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition-all">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-    
-    <!-- Logo -->
-    <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="text-xl sm:text-2xl font-black text-amber-500 tracking-wider">
-        MATCHPOINT
-      </a>
+<header class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 transition">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="MatchPoint Home">
+  <img
+    src="IMG_2872.JPG"
+    alt="MatchPoint"
+    class="h-8 sm:h-9 w-auto object-contain"
+  />
+</a>
     </div>
 
-    <!-- Navigation Links & Action Buttons -->
-    <div class="flex items-center space-x-2 sm:space-x-6 text-xs sm:text-sm font-medium">
-      <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition">Home</a>
-      <a href="browse.html" class="text-gray-600 hover:text-indigo-600 transition">Browse</a>
-      <a href="register.html" class="text-indigo-600 font-semibold transition">Register</a>
-      <a href="promote.html" class="text-gray-600 hover:text-indigo-600 transition">Promote</a>
-
-      <!-- Enter Pass Key Button -->
-      <button onclick="openPassKeyModal()" class="bg-amber-400 hover:bg-amber-500 text-gray-900 text-xs sm:text-sm font-bold px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-sm transition flex items-center gap-1 cursor-pointer">
-        🔑 <span class="hidden xs:inline">Enter</span> Pass Key
+    <!-- Desktop Navigation Links & Action Buttons -->
+    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-gray-600 hover:text-amber-500 transition">Home</a>
+      <a href="browse.html" class="text-gray-600 hover:text-amber-500 transition">Browse</a>
+      <a href="promote.html" class="text-gray-600 hover:text-amber-500 transition">Promote</a>
+      <a href="share.html" class="text-gray-600 hover:text-amber-500 transition">Share</a>
+      <a href="register.html" class="text-gray-600 hover:text-amber-500 transition">Register</a>
+      <button
+        id="passkeyBtnDesktop"
+        onclick="openPassKeyModal()"
+        class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-3.5 py-1.5 rounded-full transition"
+      >
+        Pass Key
       </button>
-    </div>
+    </nav>
 
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobileNavToggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobileNavMenu"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+    >
+      ☰
+    </button>
+  </div>
+
+  <!-- Collapsible Mobile Menu -->
+  <div id="mobileNavMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2 shadow-lg">
+    <a href="index.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+    <a href="browse.html" class="block py-2 text-indigo-600 font-semibold">Browse</a>
+    <a href="promote.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Promote</a>
+    <a href="share.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Share</a>
+    <a href="profile.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Profile</a>
+    <button
+      id="passkeyBtnMobile"
+      onclick="openPassKeyModal()"
+      class="w-full mt-1 bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold py-2.5 rounded-full transition"
+    >
+      Pass Key
+    </button>
   </div>
 </header>
+
 
   <!-- Main Container -->
   <main class="max-w-2xl mx-auto px-4 py-10 flex-grow">
@@ -160,54 +190,72 @@
   <footer class="text-center py-6 text-xs text-gray-400">
     © 2026 MatchPoint. All rights reserved.
   </footer>
+<script src="js/api.js"></script>
+<script>
+  async function loadBusinesses() {
+    try {
+      const businesses = await window.apiFetch('/businesses');
+      console.log('Businesses:', businesses);
+    } catch (err) {
+      console.error('Failed to load verified vendors:', err.message);
+    }
+  }
 
-  <!-- Supabase Logic -->
-  <script>
-    const SUPABASE_URL = 'https://hctekjktdgavgaowzcml.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjdGVramt0ZGdhdmdhb3d6Y21sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1Nzc0OTIsImV4cCI6MjEwNzE1MzQ5Mn0.tZhRdpTnqNwYO9lQPds3JipgRdjRJssdsyHrzcYQJMI';
-    
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  loadBusinesses();
+</script>
 
-    const form = document.getElementById('vendorForm');
-    const submitBtn = document.getElementById('submitBtn');
+  <!-- Backend Registration Logic -->
+<script>
+  const form = document.getElementById('vendorForm');
+  const submitBtn = document.getElementById('submitBtn');
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Submitting Profile...';
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const originalText = submitBtn.innerText;
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Submitting...';
 
-      const bizName = document.getElementById('businessName').value.trim();
+    const payload = {
+      // keep your existing fields above, plus:
+      instagram_handle: document.getElementById('instagramHandle').value.trim(),
+      tiktok_handle: document.getElementById('tiktokHandle').value.trim(),
+      payment_ref: 'WhatsApp Pending',
+      status: 'pending',
+    };
 
-      const payload = {
-        business_name: bizName,
-        category: document.getElementById('category').value,
-        location: document.getElementById('location').value.trim(),
-        description: document.getElementById('description').value.trim(),
-        image_url: document.getElementById('imageUrl').value.trim(),
-        whatsapp_number: document.getElementById('whatsappNumber').value.trim(),
-        instagram_handle: document.getElementById('instagramHandle').value.trim(),
-        tiktok_handle: document.getElementById('tiktokHandle').value.trim(),
-        payment_ref: 'WhatsApp Pending',
-        status: 'pending'
-      };
+    try {
+      const data = await window.apiFetch('/businesses', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
 
-      const { data, error } = await supabaseClient
-        .from('verified_vendors')
-        .insert([payload]);
+      // Keep your existing WhatsApp redirect logic here
+      const waMsg = encodeURIComponent(
+        `Hi Admin! I just submitted registration for ${payload.business_name || 'my business'}.`
+      );
+      window.location.href = `https://wa.me/2347085890645?text=${waMsg}`;
+    } catch (err) {
+      console.error('Registration API Error:', err);
+      alert('Error submitting registration: ' + err.message);
+      submitBtn.disabled = false;
+      submitBtn.innerText = originalText;
+    }
+  });
+</script>
+  
+<script>
+  (() => {
+    const toggle = document.getElementById('mobileNavToggle');
+    const menu = document.getElementById('mobileNavMenu');
+    if (!toggle || !menu) return;
 
-      if (error) {
-        console.error('Supabase Insert Error:', error);
-        alert('Error submitting registration: ' + error.message);
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'Submit & Continue to WhatsApp';
-            } else {
-        // Direct redirection to WhatsApp
-        const waMsg = encodeURIComponent(`Hi Admin! I just submitted my business profile "${bizName}" on MatchPoint. Please send me the account details for the ₦10,000 verification payment so I can get my Pass Key.`);
-        window.location.href = `https://wa.me/2347085890645?text=${waMsg}`;
-      }
+    toggle.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      const expanded = !isHidden;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '✕' : '☰';
     });
-  </script>
-
+  })();
+</script>
 </body>
 </html>
